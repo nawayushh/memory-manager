@@ -1,0 +1,26 @@
+name: Build Memory Manager
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build MemoryManager.exe
+        shell: cmd
+        run: build.bat
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MemoryManager-win-x64
+          path: MemoryManager.exe
